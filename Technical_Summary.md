@@ -4,6 +4,34 @@
 
 `INPUT_FILES/starter/webhook.py` serves `/webhook` on loopback, checks the signature on bounded raw bytes before parsing, filters/marshals the event, and POSTs the mapped object to `LOG_ENDPOINT`. The supplied `logger.py` accepts that object at `/internal/payment-log` and appends valid entries to `received.jsonl`. Both services and the supplied signed fixture sender use only the Python standard library.
 
+## Local Setup
+
+Requires Python 3.10+ and no third-party packages. Set `STRIPE_WEBHOOK_SECRET` to the same locally generated test value in each terminal, and set `LOG_ENDPOINT` to `http://127.0.0.1:8001/internal/payment-log`.
+
+From `INPUT_FILES/starter`, set the environment in each terminal and start the supplied logger in one terminal and the webhook in another (replace the placeholder with your local test secret):
+
+```powershell
+# Terminal 1
+$env:STRIPE_WEBHOOK_SECRET = '<local test secret>'
+$env:LOG_ENDPOINT = 'http://127.0.0.1:8001/internal/payment-log'
+python logger.py
+
+# Terminal 2
+$env:STRIPE_WEBHOOK_SECRET = '<same local test secret>'
+$env:LOG_ENDPOINT = 'http://127.0.0.1:8001/internal/payment-log'
+python webhook.py
+```
+
+In a third terminal with the same environment variables, send the signed local fixture:
+
+```powershell
+$env:STRIPE_WEBHOOK_SECRET = '<same local test secret>'
+$env:LOG_ENDPOINT = 'http://127.0.0.1:8001/internal/payment-log'
+python send_fixture.py ..\fixtures\checkout_completed.json --mode valid
+```
+
+Check `http://127.0.0.1:8000/health` for the webhook and `http://127.0.0.1:8001/health` for the logger. Do not commit the local signing secret.
+
 ## Field mapping
 
 Only a paid `checkout.session.completed` event is forwarded:

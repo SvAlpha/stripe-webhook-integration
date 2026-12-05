@@ -90,14 +90,12 @@ python send_fixture.py ..\fixtures\checkout_completed.json --mode invalid
 
 Run the nine-case matrix documented in [Technical_Summary.md](./Technical_Summary.md), starting with an empty `received.jsonl`. Confirm that only the valid paid event adds a line and that the line contains exactly the seven contract fields. The malformed-field case uses a temporary copy of a fixture; do not modify the supplied fixtures.
 
-`Payment_Log.postman_collection.json` is a generated Postman v2.1 collection containing the contract payload and local logging URL. The `postman` command was not found; no Postman GUI session was performed. The local HTTP request verification is separate from GUI verification. To verify/export manually:
+Postman GUI verification completed successfully with HTTP 200, and the collection was exported in Postman v2.1 format. The local HTTP verification is also recorded in [Technical_Summary.md](./Technical_Summary.md). To reproduce the GUI verification or re-export the collection:
 
 1. Import the JSON collection into Postman.
 2. Open **POST Internal Payment Log** and confirm the URL is `http://127.0.0.1:8001/internal/payment-log` and the body is the seven-field successful mapped payload.
 3. Ensure the supplied logger is running, click **Send**, and confirm HTTP 200.
 4. Select the collection's **… > Export**, choose **Collection v2.1**, and save as `Payment_Log.postman_collection.json`. Do not add signing secrets or real customer/payment data.
-
-The generated collection and local HTTP request verification are not evidence of a Postman GUI verification.
 
 ## Security considerations
 

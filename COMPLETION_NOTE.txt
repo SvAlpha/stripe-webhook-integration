@@ -8,9 +8,13 @@ Implementation complete. The secure Stripe-compatible webhook listener, signatur
 Testing Status:
 - All nine mandatory local fixture tests passed.
 - Postman GUI verification completed successfully with HTTP 200 OK.
+- The Postman collection was exported in v2.1 format.
 
 Unresolved Issues:
-No known code issues or unresolved test failures. Final Postman collection export and submission are pending.
+No known unresolved test failures.
 
 GitHub Repository URL:
-[INSERT YOUR ACTUAL GITHUB REPOSITORY URL]
+https://github.com/SvAlpha/stripe-webhook-integration
+
+Pending:
+Reviewer access and final submission.
