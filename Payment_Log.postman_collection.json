@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Payment Log - Local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST Internal Payment Log",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_zenith_001\",\n  \"session_id\": \"cs_test_zenith_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"customer_email\": \"billing@example.com\",\n  \"plan\": \"starter_monthly\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8001/internal/payment-log",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8001",
+          "path": [
+            "internal",
+            "payment-log"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Observed HTTP 200 - accepted",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": \"evt_zenith_001\",\n  \"session_id\": \"cs_test_zenith_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"customer_email\": \"billing@example.com\",\n  \"plan\": \"starter_monthly\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8001/internal/payment-log",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8001",
+              "path": [
+                "internal",
+                "payment-log"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"accepted\": true,\n  \"event_id\": \"evt_zenith_001\"\n}"
+        }
+      ]
+    }
+  ]
+}

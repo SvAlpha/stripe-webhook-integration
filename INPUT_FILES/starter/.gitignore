@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+secrets/
+received.jsonl
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.tmp
