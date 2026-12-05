@@ -1,7 +1,10 @@
 {
   "info": {
+    "_postman_id": "faf3c660-bfe9-48c7-bd69-c21999e3e981",
     "name": "Payment Log - Local",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55139257",
+    "_collection_link": "https://go.postman.co/collection/55139257-faf3c660-bfe9-48c7-bd69-c21999e3e981?source=collection_link"
   },
   "item": [
     {
